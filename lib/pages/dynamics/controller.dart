@@ -38,7 +38,7 @@ class DynamicsController
   DynamicsTabController? get controller {
     try {
       return Get.find<DynamicsTabController>(
-        tag: DynamicsTabType.values[tabController.index].name,
+        tag: DynamicsTabType.all.name,
       );
     } catch (_) {
       return null;
@@ -59,13 +59,8 @@ class DynamicsController
     queryData();
   }
 
-  void _jumpToTab(int mid) {
-    tabController.index = mid == -1 ? 0 : 4;
-  }
-
   void onSelectUp(int mid) {
     if (currentMid == mid) {
-      _jumpToTab(mid);
       if (mid == -1) {
         singleRefresh();
       }
@@ -73,17 +68,9 @@ class DynamicsController
       return;
     }
 
-    if (mid != -1) {
-      hostMid = mid;
-      try {
-        Get.find<DynamicsTabController>(
-          tag: DynamicsTabType.up.name,
-        ).onReload();
-      } catch (_) {}
-    }
-
+    hostMid = mid;
     currentMid = mid;
-    _jumpToTab(mid);
+    controller?.onReload();
   }
 
   Future<void> singleRefresh() {

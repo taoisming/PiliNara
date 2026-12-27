@@ -1,4 +1,4 @@
-{
+﻿{
   module: {
     name: "entry",
     type: "entry",
@@ -32,13 +32,13 @@
           }
         ],
         backgroundModes: ["audioPlayback", "dataTransfer"],
-        // 方向交给系统：unspecified（UNSPECIFIED=0，系统默认）——直板机固定
-        // 竖屏（开屏与首帧都是竖屏，不会出现「先横后竖」的启动旋转动画），
-        // 平板/折叠按形态判定四方向并参与智感旋转。
-        // 注意不要用 auto_rotation_unspecified（AUTO_ROTATION_UNSPECIFIED=12），
-        // 那是自动旋转策略，直板机上也会跟随重力，开屏会先横再转竖。
-        // 运行时的旋转能力不依赖这里：进入 app 后由 OrientationPolicy 按
-        // 「设备形态 + 页面 + 视频方向」覆盖。
+        // 鏂瑰悜浜ょ粰绯荤粺锛歶nspecified锛圲NSPECIFIED=0锛岀郴缁熼粯璁わ級鈥斺€旂洿鏉挎満鍥哄畾
+        // 绔栧睆锛堝紑灞忎笌棣栧抚閮芥槸绔栧睆锛屼笉浼氬嚭鐜般€屽厛妯悗绔栥€嶇殑鍚姩鏃嬭浆鍔ㄧ敾锛夛紝
+        // 骞虫澘/鎶樺彔鎸夊舰鎬佸垽瀹氬洓鏂瑰悜骞跺弬涓庢櫤鎰熸棆杞€?
+        // 娉ㄦ剰涓嶈鐢?auto_rotation_unspecified锛圓UTO_ROTATION_UNSPECIFIED=12锛夛紝
+        // 閭ｆ槸鑷姩鏃嬭浆绛栫暐锛岀洿鏉挎満涓婁篃浼氳窡闅忛噸鍔涳紝寮€灞忎細鍏堟í鍐嶈浆绔栥€?
+        // 杩愯鏃剁殑鏃嬭浆鑳藉姏涓嶄緷璧栬繖閲岋細杩涘叆 app 鍚庣敱 OrientationPolicy 鎸?
+        // 銆岃澶囧舰鎬?+ 椤甸潰 + 瑙嗛鏂瑰悜銆嶈鐩栥€?
         orientation: "unspecified",
         preferMultiWindowOrientation: "landscape_auto",
         skills: [
@@ -108,14 +108,6 @@
         name: "ohos.permission.INTERNET"
       },
       {
-        name: "ohos.permission.READ_PASTEBOARD",
-        reason: "$string:read_pasteboard_reason",
-        usedScene: {
-          abilities: ["EntryAbility"],
-          when: "always"
-        }
-      },
-      {
         name: "ohos.permission.GET_NETWORK_INFO",
         reason: "$string:perm_get_network_info_reason",
         usedScene: {
@@ -157,3 +149,4 @@
     ]
   },
 }
+

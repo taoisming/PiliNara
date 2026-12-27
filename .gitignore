@@ -184,3 +184,6 @@ tool_merge/analyze_*.txt
 tool_merge/_*
 ohos/.cache/.tsbuildinfo
 ohos/.cache/.tsbuildinfo.linter
+
+ohos/.sign/
+bilibili.png

@@ -125,12 +125,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     Widget? leading;
     List<Widget>? actions;
 
-    Widget child = tabBarView(
-      controller: _dynamicsController.tabController,
-      children: DynamicsTabType.values
-          .map((e) => DynamicsTabPage(dynamicsType: e))
-          .toList(),
-    );
+    Widget child = const DynamicsTabPage(dynamicsType: DynamicsTabType.all);
 
     switch (upPanelPosition) {
       case UpPanelPosition.top:
@@ -168,43 +163,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        primary: true, // 避让安全区
-        leading: leading,
-        leadingWidth: 50,
-        toolbarHeight: 50,
-        backgroundColor: Colors.transparent,
-        title: SizedBox(
-          height: 50,
-          child: TabBar(
-            dividerHeight: 0,
-            isScrollable: true,
-            tabAlignment: .center,
-            dividerColor: Colors.transparent,
-            labelColor: theme.colorScheme.primary,
-            indicatorColor: theme.colorScheme.primary,
-            controller: _dynamicsController.tabController,
-            unselectedLabelColor: theme.colorScheme.onSurface,
-            labelStyle:
-                TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13) ??
-                const TextStyle(fontSize: 13),
-            tabs: DynamicsTabType.values
-                .map((e) => Tab(text: e.label))
-                .toList(),
-            onTap: (index) {
-              if (!_dynamicsController.tabController.indexIsChanging) {
-                if (Pref.enableCurrentPageRefresh) {
-                  _dynamicsController.toTopAndRefresh();
-                } else {
-                  _dynamicsController.animateToTop();
-                }
-              }
-            },
-          ),
-        ),
-        actions: actions,
-      ),
-      drawer: drawer,
+            drawer: drawer,
       endDrawer: endDrawer,
       body: onBuild(child),
     );

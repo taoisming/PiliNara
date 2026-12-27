@@ -103,6 +103,7 @@ class MineController extends GetxController
     ),
   ];
 
+  final RxInt activeSubTab = 0.obs;
   late final Set<MineTabType> mineTabs;
   FavCtr? favCtr;
   HistoryCtr? historyCtr;

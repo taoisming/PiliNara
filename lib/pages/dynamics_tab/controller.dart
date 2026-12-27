@@ -48,7 +48,7 @@ class DynamicsTabController
   Future<LoadingState<DynamicsDataModel>> customGetData() =>
       DynamicsHttp.followDynamic(
         offset: offset,
-        type: dynamicsType,
+        type: dynamicsController.currentMid != -1 ? DynamicsTabType.up : dynamicsType,
         hostMid: dynamicsController.hostMid,
         tempBannedList: dynamicsController.tempBannedList,
       );

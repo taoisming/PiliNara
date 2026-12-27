@@ -611,6 +611,7 @@ struct Index {
   homeTopBar() {
     Column() {
       Row({ space: 8 }) {
+        this.avatarButton()
         Search({ value: this.homeSearchText, placeholder: '搜索' })
           .cancelButton({ style: CancelButtonStyle.INVISIBLE })
           .focusable(false)
@@ -631,7 +632,6 @@ struct Index {
             this.context.eventHub.emit(EVENT_TOP_SEARCH);
           })
         this.msgButton()
-        this.avatarButton()
       }
       .width('100%')
       .padding({
@@ -872,26 +872,6 @@ struct Index {
 
       Column() {
         Row({ space: 8 }) {
-          Search({ value: this.homeSearchText, placeholder: '搜索' })
-            .cancelButton({ style: CancelButtonStyle.INVISIBLE })
-            .focusable(false)
-            .enableKeyboardOnFocus(false)
-            .searchIcon(new SymbolGlyphModifier($r('sys.symbol.magnifyingglass'))
-              .fontColor([this.navSelected]).fontSize(16))
-            .placeholderColor($r('app.color.placeholder_text'))
-            .placeholderFont({ size: 16, weight: 600 })
-            .fontColor($r('app.color.placeholder_text'))
-            .textFont({ size: 16, weight: 600 })
-            .backgroundColor(Color.Transparent)
-            .backgroundBlurStyle(BlurStyle.COMPONENT_REGULAR)
-            .borderRadius(22)
-            .layoutWeight(1)
-            .height(44)
-            .hitTestBehavior(this.topBarHitMode(HitTestMode.Default))
-            .onClick(() => {
-              this.context.eventHub.emit(EVENT_TOP_SEARCH);
-            })
-          this.hdsMsgButton()
           if (this.homeFaceUrl !== '') {
             Image(this.homeFaceUrl)
               .width(41)
@@ -919,6 +899,26 @@ struct Index {
               this.context.eventHub.emit(EVENT_TOP_MINE);
             })
           }
+          Search({ value: this.homeSearchText, placeholder: '搜索' })
+            .cancelButton({ style: CancelButtonStyle.INVISIBLE })
+            .focusable(false)
+            .enableKeyboardOnFocus(false)
+            .searchIcon(new SymbolGlyphModifier($r('sys.symbol.magnifyingglass'))
+              .fontColor([this.navSelected]).fontSize(16))
+            .placeholderColor($r('app.color.placeholder_text'))
+            .placeholderFont({ size: 16, weight: 600 })
+            .fontColor($r('app.color.placeholder_text'))
+            .textFont({ size: 16, weight: 600 })
+            .backgroundColor(Color.Transparent)
+            .backgroundBlurStyle(BlurStyle.COMPONENT_REGULAR)
+            .borderRadius(22)
+            .layoutWeight(1)
+            .height(44)
+            .hitTestBehavior(this.topBarHitMode(HitTestMode.Default))
+            .onClick(() => {
+              this.context.eventHub.emit(EVENT_TOP_SEARCH);
+            })
+          this.hdsMsgButton()
         }
         .width('100%')
         .padding({

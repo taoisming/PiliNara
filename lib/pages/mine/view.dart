@@ -18,6 +18,7 @@ import 'package:PiliPlus/pages/mine/widgets/fav_item.dart';
 import 'package:PiliPlus/pages/mine/widgets/history_item.dart';
 import 'package:PiliPlus/pages/mine/widgets/later_item.dart';
 import 'package:PiliPlus/pages/mine/widgets/sub_item.dart';
+import 'package:PiliPlus/pages/mine/widgets/mine_sub_list.dart';
 import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -82,10 +83,7 @@ class _MediaPageState extends CommonPageState<MinePage>
       bottom: false,
       child: Column(
       children: [
-        Padding(
-          padding: const .symmetric(vertical: 10),
-          child: _buildHeaderActions,
-        ),
+        if (widget.showBackBtn) const Align(alignment: Alignment.centerLeft, child: Padding(padding: EdgeInsets.only(left: 8, top: 6), child: BackButton())),
         Expanded(
           child: Material(
             type: .transparency,
@@ -99,14 +97,8 @@ class _MediaPageState extends CommonPageState<MinePage>
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
                     _buildUserInfo(theme, secondary),
-                    _buildActions(secondary),
-                    for (final tab in controller.mineTabs)
-                      switch (tab) {
-                        .favorite => Obx(_buildFav),
-                        .history => Obx(_buildHistory),
-                        .later => Obx(_buildLater),
-                        .sub => Obx(_buildSub),
-                      },
+                    Padding(padding: const EdgeInsets.only(bottom: 6), child: _buildHeaderActions),
+                    MineSubSection(controller: controller),
                   ],
                 ),
               ),
@@ -154,18 +146,12 @@ class _MediaPageState extends CommonPageState<MinePage>
 
   Widget get _buildHeaderActions {
     const iconSize = 22.0;
-    const padding = EdgeInsets.all(8);
-    const style = ButtonStyle(tapTargetSize: .shrinkWrap);
-    return PlayerBar(
-      left: widget.showBackBtn
-          ? const Padding(
-              padding: EdgeInsets.only(left: 8),
-              child: BackButton(),
-            )
-          : const SizedBox.shrink(),
-      right: Row(
-        spacing: 5,
-        mainAxisSize: .min,
+    const padding = EdgeInsets.all(10);
+    const style = ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           if (!_mainController.hasHome) ...[
             IconButton(
@@ -228,7 +214,6 @@ class _MediaPageState extends CommonPageState<MinePage>
             onPressed: () => Get.toNamed('/setting', preventDuplicates: false),
             icon: const Icon(Icons.settings_outlined),
           ),
-          const SizedBox(width: 16),
         ],
       ),
     );
@@ -305,7 +290,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                           semanticLabel: "默认头像",
                         ),
                       ),
-                const SizedBox(width: 16),
+                
                 Expanded(
                   child: Column(
                     mainAxisSize: .min,
@@ -384,33 +369,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               ],
             ),
           ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: .spaceEvenly,
-            children: [
-              _btn(
-                count: userStat.dynamicCount,
-                countStyle: style,
-                name: '动态',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('memberDynamics'),
-              ),
-              _btn(
-                count: userStat.following,
-                countStyle: style,
-                name: '关注',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('follow'),
-              ),
-              _btn(
-                count: userStat.follower,
-                countStyle: style,
-                name: '粉丝',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('fan'),
-              ),
-            ],
-          ),
+          const SizedBox(height: 6),
         ],
       );
     });
