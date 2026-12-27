@@ -785,7 +785,7 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.continuePlayingPart, defaultValue: true);
 
   static bool get cdnSpeedTest =>
-      _setting.get(SettingBoxKey.cdnSpeedTest, defaultValue: true);
+      _setting.get(SettingBoxKey.cdnSpeedTest, defaultValue: false);
 
   static bool get autoUpdate =>
       _setting.get(SettingBoxKey.autoUpdate, defaultValue: true);
@@ -1228,7 +1228,7 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.enableLog, defaultValue: true);
 
   static bool get disableAudioCDN =>
-      _setting.get(SettingBoxKey.disableAudioCDN, defaultValue: false);
+      _setting.get(SettingBoxKey.disableAudioCDN, defaultValue: true);
 
   static int get minDurationForRcmd =>
       _setting.get(SettingBoxKey.minDurationForRcmd, defaultValue: 0);

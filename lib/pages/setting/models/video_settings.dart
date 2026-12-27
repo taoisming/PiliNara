@@ -76,14 +76,14 @@ List<SettingsModel> get videoSettings => [
     leading: Icon(Icons.speed),
     subtitle: '测速通过模拟加载视频实现，注意流量消耗，结果仅供参考',
     setKey: SettingBoxKey.cdnSpeedTest,
-    defaultVal: true,
+    defaultVal: false,
   ),
   SwitchModel(
     title: '音频不跟随 CDN 设置',
     subtitle: '直接采用备用 URL，可解决部分视频无声',
     leading: const Icon(MdiIcons.musicNotePlus),
     setKey: SettingBoxKey.disableAudioCDN,
-    defaultVal: false,
+    defaultVal: true,
     onChanged: (value) => VideoUtils.disableAudioCDN = value,
   ),
   if (PlatformUtils.isMobile)
