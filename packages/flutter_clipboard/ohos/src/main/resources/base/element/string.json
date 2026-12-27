@@ -1,0 +1,8 @@
+{
+  "string": [
+    {
+      "name": "read_pasteboard_reason",
+      "value": "用于读取系统剪贴板内容，实现文本、图片、富文本的粘贴功能"
+    }
+  ]
+}
