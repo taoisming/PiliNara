@@ -3,6 +3,9 @@ import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicatorState;
 import 'package:PiliPlus/http/fav.dart';
+import 'package:PiliPlus/models/common/fav_order_type.dart';
+import 'package:PiliPlus/models_new/fav/fav_detail/data.dart';
+import 'package:PiliPlus/models_new/fav/fav_detail/media.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
@@ -106,12 +109,14 @@ class MineController extends GetxController
   final RxInt activeSubTab = 0.obs;
   late final Set<MineTabType> mineTabs;
   FavCtr? favCtr;
+  FavVideoCtr? favVideoCtr;
   HistoryCtr? historyCtr;
   LaterCtr? laterCtr;
   SubCtr? subCtr;
 
   Iterable<MineRefreshMixin> tabCtr() sync* {
     if (favCtr != null) yield favCtr!;
+    if (favVideoCtr != null) yield favVideoCtr!;
     if (historyCtr != null) yield historyCtr!;
     if (laterCtr != null) yield laterCtr!;
     if (subCtr != null) yield subCtr!;
@@ -123,6 +128,7 @@ class MineController extends GetxController
       switch (tab) {
         case .favorite:
           favCtr = FavCtr();
+    favVideoCtr = FavVideoCtr();
         case .history:
           historyCtr = HistoryCtr();
         case .later:
@@ -456,4 +462,65 @@ class SubCtr extends CommonListController<SubData, SubItemModel>
     ps: _ps,
     mid: Accounts.main.mid,
   );
+}
+
+class FavVideoCtr extends CommonListController<FavDetailData, FavDetailItemModel>
+    with MineRefreshMixin<FavDetailData, FavDetailItemModel> {
+  @override
+  bool get isLogin => Accounts.main.isLogin;
+
+  int? _mediaId;
+  int _folderIndex = 0;
+  List<int> _folderIds = [];
+
+  @override
+  List<FavDetailItemModel>? getDataList(FavDetailData response) {
+    if (response.hasMore == false) {
+      if (_folderIndex + 1 < _folderIds.length) {
+        _folderIndex++;
+        _mediaId = _folderIds[_folderIndex];
+        page = 0;
+      } else {
+        isEnd = true;
+      }
+    }
+    return response.medias;
+  }
+
+  @override
+  Future<void> onRefresh({bool isManual = true}) {
+    _mediaId = null;
+    _folderIndex = 0;
+    _folderIds = [];
+    return super.onRefresh();
+  }
+
+  @override
+  Future<LoadingState<FavDetailData>> customGetData() async {
+    if (_mediaId == null) {
+      final folderRes = await FavHttp.userfavFolder(
+        pn: 1,
+        ps: 20,
+        mid: Accounts.main.mid,
+      );
+      if (folderRes case Success(:final response)) {
+        final list = response.list;
+        if (list == null || list.isEmpty) {
+          return Success(FavDetailData(hasMore: false, medias: []));
+        }
+        _folderIds = list.map((e) => e.id).toList();
+        _folderIndex = 0;
+        _mediaId = _folderIds[0];
+      } else {
+        return Error(folderRes.toString());
+      }
+    }
+    return FavHttp.userFavFolderDetail(
+      pn: page,
+      ps: 20,
+      mediaId: _mediaId!,
+      order: FavOrderType.mtime,
+      pageDesc: false,
+    );
+  }
 }

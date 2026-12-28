@@ -6,6 +6,10 @@ import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
 import 'package:PiliPlus/models_new/download/download_info.dart';
 import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
+import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pbenum.dart' show PlaylistSource;
+import 'package:PiliPlus/models_new/fav/fav_detail/media.dart';
+import 'package:PiliPlus/pages/audio/view.dart';
+import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/models_new/history/list.dart';
 import 'package:PiliPlus/models_new/later/list.dart';
 import 'package:PiliPlus/models_new/sub/sub/list.dart';
@@ -38,7 +42,7 @@ class MineSubSection extends StatelessWidget {
       0 => controller.historyCtr,
       2 => controller.laterCtr,
       3 => controller.subCtr,
-      4 => controller.favCtr,
+      4 => controller.favVideoCtr,
       _ => null,
     };
     if (ctr != null && ctr.loadingState.value is! Success) {
@@ -153,21 +157,39 @@ class MineSubSection extends StatelessWidget {
                   ?.whenComplete(() => controller.subCtr!.onRefresh(isManual: false)),
             ),
           )),
-      _ => Obx(() => _buildRemoteList<FavFolderInfo>(
+      _ => Obx(() => _buildRemoteList<FavDetailItemModel>(
             theme,
-            controller.favCtr!,
-            (item) => _rowCard(
-              theme,
-              cover: item.cover,
-              title: item.title,
-              subTitle: '共${item.mediaCount}条视频 · ${BiliUtils.isPublicFavText(item.attr)}',
-              badge: '${item.mediaCount}',
-              onTap: () => Get.toNamed(
-                '/favDetail',
-                arguments: item,
-                parameters: {'mediaId': item.id.toString(), 'heroTag': Utils.makeHeroTag(item.id)},
-              )?.whenComplete(() => controller.favCtr!.onRefresh(isManual: false)),
-            ),
+            controller.favVideoCtr!,
+            (item) {
+              final badgeText = (item.duration != null && item.duration! > 0)
+                  ? DurationUtils.formatDuration(item.duration)
+                  : null;
+              return _rowCard(
+                theme,
+                cover: item.cover,
+                title: item.title ?? '',
+                subTitle: item.upper?.name ?? '',
+                badge: badgeText,
+                onTap: () {
+                  if (const [1, 9].contains(item.attr)) {
+                    Get.toNamed('/member?mid=${item.upper?.mid}');
+                    return;
+                  }
+                  if (item.type == 12 && item.id != null) {
+                    AudioPage.toAudioPage(oid: item.id!, itemType: 3, from: PlaylistSource.AUDIO_CARD);
+                  } else if (item.type == 24 && item.ogv?.seasonId != null) {
+                    PageUtils.viewPgc(seasonId: item.ogv!.seasonId, epId: item.id);
+                  } else if (item.bvid != null && item.ugc?.firstCid != null) {
+                    PageUtils.toVideoPage(
+                      bvid: item.bvid!,
+                      cid: item.ugc!.firstCid!,
+                      cover: item.cover,
+                      title: item.title,
+                    );
+                  }
+                },
+              );
+            },
           )),
     };
   }
